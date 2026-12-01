@@ -3,6 +3,7 @@ package com.unilasalle.carteirinha.digital.config;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import com.unilasalle.carteirinha.digital.entity.Administrador;
@@ -19,7 +20,9 @@ import com.unilasalle.carteirinha.digital.repository.InstituicaoRepository;
 
 import java.time.LocalDate;
 
+// Dados de teste e admin com senha padrão: só no perfil dev (SPRING_PROFILES_ACTIVE=dev).
 @Configuration
+@Profile("dev")
 public class DataInitializer {
 
     // Dados dos estudantes de teste (matrícula, nome, cpf, email, nascimento)

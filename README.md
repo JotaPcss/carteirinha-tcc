@@ -23,30 +23,32 @@ Backend: **Spring Boot 3.3.5 + Java 21**. Frontend: **React + TypeScript + Vite*
 SOURCE scripts/schema.sql;
 ```
 
-O script cria o banco `carteirinha_db`, as tabelas e insere dados iniciais:
-- **Administrador:** `admin@unilasalle.br` / `admin123`
-- **Estudantes de teste:** matrícula `20240001` a `20240008` / senha `123456`
+O script cria o banco `carteirinha_db` e as tabelas.
 
 ---
 
 ## 2. Configuração
 
-Edite `main/resources/application.properties` (ou use variáveis de ambiente):
+Nenhum segredo fica no repositório. A aplicação lê tudo de variáveis de ambiente e não sobe sem as obrigatórias:
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/carteirinha_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=SUA_SENHA_AQUI
+| Variável | Obrigatória | Descrição |
+|----------|-------------|-----------|
+| `DB_URL` | Não | URL do MySQL (padrão: `localhost:3306/carteirinha_db`) |
+| `DB_USERNAME` | Não | Usuário do banco (padrão: `root`) |
+| `DB_PASSWORD` | Sim | Senha do banco |
+| `JWT_SECRET` | Sim | Chave de assinatura dos tokens JWT (32 bytes ou mais) |
+| `AES_SECRET` | Sim | Chave AES-256 em Base64 (32 bytes), usada na criptografia dos dados |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Para upload de fotos | Credenciais do Cloudinary |
 
-# Diretório onde as fotos enviadas ficam armazenadas
-app.upload.dir=uploads/fotos
+Para gerar chaves novas:
 
-# Segredos JWT e AES (use valores únicos em produção)
-jwt.secret=4f7vK9Xz8WqLmN2bVp9JkRt5YxCwMz1aPqRsTvUxYzA=
-aes.secret.key=uH9fK5zNxY8mQpW2vD6rT4gL7sB1vN3mK9xP4vR8tZ0=
+```bash
+openssl rand -base64 32   # use uma saída para JWT_SECRET e outra para AES_SECRET
 ```
 
-> **Segurança:** em produção, mova `jwt.secret` e `aes.secret.key` para variáveis de ambiente e **não** os deixe no repositório.
+### Dados de teste
+
+Os dados de teste só são criados no perfil `dev` (`SPRING_PROFILES_ACTIVE=dev`): um administrador, `admin@unilasalle.br` / `admin123`, e estudantes com matrícula `20240001` a `20240008` / senha `123456`. Não use esse perfil em produção.
 
 ---
 
